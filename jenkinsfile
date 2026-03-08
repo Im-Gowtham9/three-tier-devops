@@ -1,0 +1,27 @@
+pipeline {
+
+ agent any
+
+ stages {
+
+  stage('Clone Repository') {
+   steps {
+    git 'https://github.com/Im-Gowtham9/three-tier-devops.git'
+   }
+  }
+
+  stage('Build Docker Image') {
+   steps {
+    sh 'docker build -t microservice-app ./app'
+   }
+  }
+
+  stage('Run Container Test') {
+   steps {
+    sh 'docker run -d -p 5000:5000 microservice-app'
+   }
+  }
+
+ }
+
+}
